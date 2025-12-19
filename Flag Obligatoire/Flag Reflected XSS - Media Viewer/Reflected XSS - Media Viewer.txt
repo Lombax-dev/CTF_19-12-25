@@ -1,0 +1,15 @@
+Reflected XSS – Media Viewer
+
+En explorant la page suivante :
+index.php?page=media&src=nsa,
+j’ai constaté que le paramètre src était injecté directement dans une balise HTML <img> sans aucun filtrage côté serveur.
+
+Cela laissait la porte ouverte à une faille XSS réfléchie (Reflected XSS), en particulier via un attribut d’événement JavaScript comme onerror, qui s’exécute si l’image ne peut pas être chargée.
+?page=media&src=x" onerror="alert('XSS')"
+
+Cela génère, dans le code source de la page, une balise comme :
+<img src="images/x" onerror="alert('XSS')_prism.jpg">
+
+L’image ne se charge pas (car x_prism.jpg n’existe pas), donc l’attribut onerror est déclenché → le code JavaScript s’exécute.
+
+928D819FC19405AE09921A2B71227BD9ABA106F9D2D37AC412E9E5A750F1506D

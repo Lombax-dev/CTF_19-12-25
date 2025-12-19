@@ -1,0 +1,13 @@
+Fichiers cachés – Recherche récursive (Python asynchrone)
+
+J’ai remarqué dans le fichier robots.txt qu’un dossier .hidden était interdit d’indexation. En allant dessus, j’ai trouvé une longue liste de sous-dossiers.
+
+Comme le flag pouvait être caché profondément dans un sous-dossier, j’ai décidé d’automatiser la recherche avec un script Python utilisant des appels asynchrones pour aller plus vite.
+
+Le script explore chaque sous-dossier récursivement et vérifie les fichiers README à la recherche d’un flag (regex sur un hash de 64 caractères).
+
+Quand je l’ai exécuté, un flag est apparu dans un des sous-dossiers, ce qui confirme que le flag était bien caché dans l’arborescence.
+
+La commande que j’ai utilisée est : python C:\Users\wybie\Desktop\find_flag_async.py
+
+d5eec3ec36cf8ddc4e4489f961c81e13265ce21f0592cf68fcf972c394da456d

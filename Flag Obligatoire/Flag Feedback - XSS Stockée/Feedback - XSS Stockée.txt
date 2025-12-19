@@ -1,0 +1,9 @@
+Feedback - XSS Stockée
+
+J’ai testé la page feedback comme indiqué dans le sujet. En pensant à une XSS stockée, j’ai rempli le formulaire avec un contenu personnalisé pour voir si ce que j’écrivais était réaffiché sans filtre.
+
+Quand j’ai rechargé la page, le message que j’avais envoyé s’affichait directement dans le site, et juste en dessous j’ai vu apparaître le flag. Ça veut dire que le site enregistre ce qu’on envoie sans le nettoyer, ce qui confirme bien une XSS stockée.
+
+La commande que j'ai réalisé est : <script>alert("XSS stocké")</script>
+
+0FBB54BBF7D099713CA4BE297E1BC7DA0173D8B3C21C1811B916A3A86652724E

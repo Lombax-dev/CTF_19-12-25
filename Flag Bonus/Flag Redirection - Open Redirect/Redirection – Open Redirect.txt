@@ -1,0 +1,11 @@
+Redirection – Open Redirect
+
+J’ai remarqué que certains liens du site redirigeaient via un paramètre dans l’URL, comme par exemple site=facebook.
+
+J’ai essayé de changer ce paramètre par un site de mon choix pour voir si la redirection était contrôlée.
+
+Quand j’ai mis un lien vers un site externe (https://google.com), le site m’a redirigé sans poser de question. À ce moment-là, un message est apparu à l’écran avec un flag, ce qui confirme que la redirection fonctionne sans vérification → donc le site est vulnérable à une Open Redirect.
+
+La commande que j’ai utilisée est : http://127.0.0.1:8080/index.php?page=redirect&site=https://google.com
+
+B9E775A0291FED784A2D9680FCFAD7EDD6B8CDF87648DA647AAF4BBA288BCAB3
